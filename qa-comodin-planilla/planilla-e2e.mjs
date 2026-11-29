@@ -214,20 +214,15 @@ try {
     await o.ctx.close();
   }
 
-  // Q7. Transición: cliente.sticr.app y demo.sticr.app siguen funcionando con el backend real (CORS viejo).
-  {
-    const o = await abrir(`${B}.sticr.app`);
-    await listo(o.page);
+  // Q7. Paso 8 de mover-comodin.md: la forma vieja ya no existe. cliente.sticr.app y demo.sticr.app muestran
+  // "Esta dirección no existe" sin consultar la API.
+  for (const host of [`${B}.sticr.app`, 'demo.sticr.app']) {
+    const o = await abrir(host);
+    await listo(o.page).catch(() => {});
     const e = await estado(o.page);
-    await entrar(o.page, USR_B, CLAVE);
-    await verApp(o.page);
-    marcar('Q7a TRANSICIÓN cliente.sticr.app ve el ingreso y entra', e.form && !e.noindex, JSON.stringify({ acao: [...new Set(o.acao)] }));
+    marcar(`Q7 ${host} (forma vieja) → no existe sin consultar la API`, e.noExiste && e.noindex && !o.vistos.form && o.llamadas.length === 0 && /Esta dirección no existe/.test(e.texto),
+      JSON.stringify({ llamadas: o.llamadas, attr: e.attr }));
     await o.ctx.close();
-    const d = await abrir('demo.sticr.app');
-    await listo(d.page);
-    await verApp(d.page);
-    marcar('Q7b TRANSICIÓN demo.sticr.app entra sola', !d.vistos.form, JSON.stringify({ acao: [...new Set(d.acao)] }));
-    await d.ctx.close();
   }
 
   // Q8. Capturas, axe y teclado de "no existe" en 1280 y 390 px con el host nuevo.

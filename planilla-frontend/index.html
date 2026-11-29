@@ -13,15 +13,12 @@
   //        src/subdominios.js del backend): "Esta dirección no existe", sin consultar nada.
   //      · Cualquier otro: "Cargando…" mientras la API confirma que la empresa existe. Mientras tanto la página
   //        no se indexa (noindex); si existe, se quita.
-  //  - (TRANSICIÓN) nombre.sticr.app, la forma vieja: igual que nombre.planilla.sticr.app.
   //  - localhost y 127.0.0.1: modo de desarrollo (empresa 'admin'), solo para trabajar en local.
-  //  - Cualquier otro host (otro dominio, *.up.railway.app, dos niveles como a.b.planilla.sticr.app):
+  //  - Cualquier otro host (otro dominio, *.up.railway.app, la forma vieja nombre.sticr.app, dos niveles como
+  //    a.b.planilla.sticr.app):
   //    "Esta dirección no existe", sin consultar nada.
   (function () {
     var COMODIN = /^([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)\.planilla\.sticr\.app$/;
-    // TRANSICIÓN: QUITAR EN EL PASO 8 de docs/proyectos/planilla/mover-comodin.md (STICR_landingpage),
-    // cuando *.sticr.app ya no apunte a este servicio. Es la expresión de antes, sin cambios.
-    var COMODIN_VIEJO = /^([a-z0-9-]+)\.sticr\.app$/;
     var RAIZ = 'planilla.sticr.app';
     var FICHA = 'https://sticr.app/proyectos/control-de-planilla';
     var nuncaCliente = ['crumble', 'crumble-admin', 'pasteleria-demo', 'pasteleria-demo-admin', 'www', 'admin', 'api', 'app'];
@@ -31,7 +28,6 @@
     var direccion;
     if (host === RAIZ) direccion = { tipo: 'raiz' };
     else if ((m = host.match(COMODIN))) direccion = { tipo: 'empresa', nombre: m[1] };
-    else if ((m = host.match(COMODIN_VIEJO))) direccion = { tipo: 'empresa', nombre: m[1] }; // TRANSICIÓN: quitar en el paso 8
     else if (host === 'localhost' || host === '127.0.0.1') direccion = { tipo: 'local' };
     else direccion = { tipo: 'desconocida' };
     Object.defineProperty(window, 'PLANILLA_DIRECCION', { value: Object.freeze(direccion), writable: false, configurable: false });
@@ -61,8 +57,8 @@
      Tokens tomados de la skill "posada" (sistema GRAZA).
      Sin modo oscuro: la skill no define una paleta oscura, así que
      no se inventa una — la app queda solo en el tema claro de la skill.
-     --ink-soft es DERIVADO (no está en la skill): Olive Ink mezclado
-     con blanco al 60%, para texto secundario legible sobre Linen Cream.
+     --ink-soft (texto secundario): en tema claro es Olive Ink, porque
+     el derivado anterior no llegaba a 4.5:1 (ver :root).
      Las líneas internas de las tablas usan Olive Ink al 25% de opacidad
      (derivado) para no saturar filas densas; el resto de los hairlines
      de la app (paneles, tabs, inputs, fila de totales) siguen en
@@ -72,7 +68,11 @@
     --paper: #FFF4EC;          /* Linen Cream — superficie base */
     --paper-raised: #F6E6D9;   /* Buttery Peach — tarjetas y superficies secundarias */
     --ink: #3C422E;            /* Olive Ink — texto y bordes primarios */
-    --ink-soft: #8A8E82;       /* derivado: Olive Ink mezclado 60/40 con blanco, texto secundario */
+    /* Texto secundario. En tema claro el derivado de antes (#8A8E82, Olive Ink 60/40 con blanco) daba 3.09:1 sobre
+       Linen Cream y 2.74:1 sobre Buttery Peach (P1 de QA, axe color-contrast). Se usa Olive Ink, que ya es de la
+       paleta (10.3:1 y 9.2:1); la jerarquía la llevan el tamaño, la tipografía y el peso. En tema oscuro --ink-soft
+       (#A8A28E) ya cumple y no cambia. */
+    --ink-soft: var(--ink);
     --line: #3C422E;           /* hairlines en Olive Ink, tal como pide la skill */
     --cta: #D1E030;            /* EVOO Yellow-Green — único CTA saturado por sección */
     --cta-ink: #2A2E1F;        /* texto/ícono siempre oscuro sobre el CTA, en ambos temas */
@@ -366,10 +366,7 @@
   html[data-demo="app"] #appWrap { display: block !important; }
   html[data-demo="panel"] #loginGate { display: flex !important; }
   #demoNoDisponible .hint { color: var(--ink); } /* contraste suficiente en el aviso de fallo */
-  /* QA-03: en tema claro, --ink-soft sobre --paper-raised da 2.74:1. El subtítulo y las etiquetas del ingreso usan
-     --ink (más de 9:1); en tema oscuro --ink-soft ya cumple y no se toca. */
-  html:not([data-theme="dark"]) #loginGate .hint,
-  html:not([data-theme="dark"]) #loginGate .field label { color: var(--ink); }
+  /* QA-03 (contraste del ingreso) quedó cubierto por --ink-soft en tema claro (ver :root). */
 
   /* Dirección sin cliente de Planilla (el atributo lo pone el script del <head>):
      comprobando -> estado neutro mientras la API responde; redirigiendo -> el mismo estado neutro mientras
@@ -864,8 +861,8 @@
 <script>
   // ============ Estado y configuración ============
   // La dirección ya la clasificó el script del <head> (window.PLANILLA_DIRECCION):
-  //  - empresa: "nombre.planilla.sticr.app" (por ejemplo minegocio.planilla.sticr.app o demo.planilla.sticr.app;
-  //    en transición también nombre.sticr.app). El nombre de la dirección ES la empresa, y todos usan la misma API.
+  //  - empresa: "nombre.planilla.sticr.app" (por ejemplo minegocio.planilla.sticr.app o demo.planilla.sticr.app).
+  //    El nombre de la dirección ES la empresa, y todos usan la misma API.
   //  - raiz: planilla.sticr.app. El <head> ya la mandó a la ficha; aquí no se hace nada más.
   //  - local: localhost y 127.0.0.1, modo de desarrollo con la empresa 'admin'.
   //  - desconocida: cualquier otro host. "Esta dirección no existe", sin consultar la API.

@@ -234,25 +234,17 @@ try {
     await ctx.close();
   }
 
-  // F10. TRANSICIÓN (quitar en el paso 8): la forma vieja <nombre>.sticr.app sigue funcionando igual que antes,
-  // con el backend que acepta las dos formas en CORS. En el paso 8 pasa a "no existe" sin consultar la API.
-  {
-    const { ctx, page, errores } = await abrir(`${ACTIVA}.sticr.app`);
+  // F10. La forma vieja <nombre>.sticr.app se quitó en el paso 8 de mover-comodin.md: un cliente activo, la demo
+  // y un nombre libre muestran "Esta dirección no existe" sin consultar la API.
+  for (const host of [`${ACTIVA}.sticr.app`, 'demo.sticr.app', `libre${id}.sticr.app`]) {
+    const { ctx, page, llamadas, errores } = await abrir(host);
     await listo(page);
     const e = await estado(page);
-    await entrar(page, 'dueno', CLAVE);
-    const entra = await page.waitForFunction(() => document.getElementById('appWrap').offsetParent !== null, null, { timeout: 15000 }).then(() => true, () => false);
-    marcar('F10a TRANSICIÓN cliente en la forma vieja ve el ingreso y entra', e.form && !e.noindex && entra && errores.length === 0, JSON.stringify({ form: e.form, entra }));
+    const texto = await page.locator('h1:visible').allTextContents();
+    marcar(`F10 ${host} (forma vieja) → 'Esta dirección no existe' sin consultar la API`,
+      e.noExiste && e.noindex && !e.formEnDom && texto.includes('Esta dirección no existe') && llamadas.length === 0 && errores.length === 0,
+      JSON.stringify({ llamadas, texto }));
     await ctx.close();
-    const d = await abrir('demo.sticr.app');
-    const demo = await d.page.waitForFunction(() => document.getElementById('appWrap').offsetParent !== null, null, { timeout: 20000 }).then(() => true, () => false);
-    marcar('F10b TRANSICIÓN demo.sticr.app entra sola', demo, 'appWrap visible');
-    await d.ctx.close();
-    const l = await abrir(`libre${id}.sticr.app`);
-    await listo(l.page);
-    const el = await estado(l.page);
-    marcar('F10c TRANSICIÓN libre en la forma vieja → no existe', el.noExiste && !el.formEnDom, '');
-    await l.ctx.close();
   }
 
   // F8. Celular 390 px, tema claro y oscuro, axe y teclado en "no existe" y en el ingreso.

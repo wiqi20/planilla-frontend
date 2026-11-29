@@ -43,3 +43,37 @@ El frontend reconoce el comodín nuevo `<empresa>.planilla.sticr.app` (un solo n
 
 ## Dependencias nuevas
 - Ninguna. Playwright y axe-core se usaron desde instalaciones que ya estaban en la máquina, como en las pruebas anteriores.
+
+---
+
+## Paso 8 (limpieza de la transición y contraste de la demo)
+
+- **Fecha:** 28 nov 2026
+- **Rama / archivos:** `chore/quitar-transicion-comodin` en `wiqi20/planilla-frontend`: `planilla-frontend/index.html`, `pruebas/direccion-inexistente.mjs`, `qa-subdominio-inexistente/e2e-backend-real.mjs`, `qa-comodin-planilla/planilla-e2e.mjs`, `docs/comodin-planilla/capturas-paso8/`, esta sección.
+- **Contexto:** `*.planilla.sticr.app` y `planilla.sticr.app` ya tienen certificado válido y el comodín viejo `*.sticr.app` ya se quitó de Railway y del DNS (paso 7).
+
+### Resumen
+Se quitó la forma vieja `<etiqueta>.sticr.app`: ahora cae en «Esta dirección no existe», con `noindex` y sin consultar la API, como cualquier host desconocido. Además se corrigió el P1 de QA (contraste en la app de la demo): en tema claro `--ink-soft` pasa a ser Olive Ink (`var(--ink)`), sin colores nuevos. axe `color-contrast` sin fallas en las 6 pestañas, en claro y oscuro, a 1280 y 390 px.
+
+### Qué se entrega
+- `index.html`: se borraron `COMODIN_VIEJO`, la línea `else if ((m = host.match(COMODIN_VIEJO)))…` del `<head>` y los comentarios «TRANSICIÓN»; los comentarios de la clasificación ya no mencionan `nombre.sticr.app` como válido.
+- `index.html` (P1): `--ink-soft` en `:root` = `var(--ink)` (antes `#8A8E82`, que daba 3.09:1 sobre Linen Cream y 2.74:1 sobre Buttery Peach). En tema oscuro sigue `#A8A28E`, que ya cumplía. La regla especial de QA-03 para el ingreso sobraba y se quitó (queda cubierta). La jerarquía del texto secundario la siguen dando tamaño, tipografía y peso; la pestaña activa se distingue por negrita y subrayado, no solo por color.
+- `pruebas/direccion-inexistente.mjs`: se borró el bloque «TRANSICIÓN»; `cliente.sticr.app` y `demo.sticr.app` están en la lista de hosts desconocidos. Caso nuevo: axe `color-contrast` en cada pestaña de la demo (datos simulados del archivo), claro y oscuro, 1280 y 390 px (variable `AXE` obligatoria).
+- `qa-subdominio-inexistente/e2e-backend-real.mjs`: F10 ahora espera «Esta dirección no existe» sin llamadas a la API para un cliente activo en la forma vieja, `demo.sticr.app` y un nombre libre.
+- `qa-comodin-planilla/planilla-e2e.mjs`: Q7 cambia igual (cliente y `demo.sticr.app` en la forma vieja → no existe sin consultar la API).
+
+### Cómo se comprobó
+- `AXE=…/axe-core/axe.min.js PLAYWRIGHT_DIR=/opt/npm-tools/node_modules CHROME=/usr/bin/google-chrome node pruebas/direccion-inexistente.mjs planilla-frontend/index.html /home/claude/capturas-paso8-planilla` → **35 de 35 `ok`**. Antes del arreglo de contraste, el caso nuevo falló en tema claro (1280 y 390 px) con decenas de nodos (`.sub`, pestañas inactivas, `.hint`, etiquetas, `.meta`) y pasó en oscuro: confirma el hallazgo y que la prueba lo detecta.
+- `qa-subdominio-inexistente/e2e-backend-real.mjs` contra el backend real de `origin/main` de `planilla-backend` (9f83c6b; la rama `chore/quitar-transicion-comodin` del backend no estaba en `origin`), en un árbol aparte, Postgres desechable (puerto 57932), `DEMO_ENABLED=true` y secretos generados para la corrida → **42 de 42 `ok`** (F10 ×3 nuevos en verde; F8 axe sin fallas en «no existe» e ingreso, claro y oscuro).
+- `qa-comodin-planilla/planilla-e2e.mjs` con el mismo backend → **49 de 49 `ok`**: Q7 (forma vieja → no existe) y **Q9 (axe en la demo, el P1) ahora pasa**. Resultado en `docs/comodin-planilla/capturas-paso8/resultados-planilla-e2e.json`.
+- Backend, Postgres, datos y árbol del backend apagados y borrados al terminar.
+- Capturas revisadas con Read: `demo-contraste-light-1280`, `demo-contraste-dark-390`, `demo-390`, `no-existe-390-claro`: texto secundario y pestañas legibles, pestaña activa distinguible, sin desborde.
+- Este repositorio no tiene `package.json`: no hay lint, typecheck ni build. `pageerror` vacío en todas las pruebas.
+
+### Pendientes y riesgos
+- El despliegue de `planilla-web` con esta limpieza lo pide DevOps.
+- `qa-comodin-planilla/capturas/resultados.json` guarda el resultado histórico de la corrida con la transición (Q7a/Q7b); no se reescribe.
+- El P2 de QA (contraste en las páginas legales del sitio) es de `STICR_landingpage` y no se tocó aquí.
+
+### Dependencias nuevas
+- Ninguna (Playwright y axe-core de instalaciones que ya estaban en la máquina).
