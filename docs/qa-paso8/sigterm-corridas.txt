@@ -1,0 +1,29 @@
+Prueba de SIGTERM (planilla-backend test/cierre-arranque.test.js), rama chore/quitar-transicion-comodin (bbfc90c).
+Postgres 16 desechable en localhost:55871; CPU ocupada con 2 bucles (nproc=2) durante todas las corridas.
+
+Rama (793daf7, prueba estabilizada), 15 corridas del archivo completo:
+  corrida  1: # pass 6 # fail 0
+  corrida  2: # pass 6 # fail 0
+  corrida  3: # pass 6 # fail 0
+  corrida  4: # pass 6 # fail 0
+  corrida  5: # pass 6 # fail 0
+  corrida  6: # pass 6 # fail 0
+  corrida  7: # pass 6 # fail 0
+  corrida  8: # pass 6 # fail 0
+  corrida  9: # pass 6 # fail 0
+  corrida 10: # pass 6 # fail 0
+  corrida 11: # pass 6 # fail 0
+  corrida 12: # pass 6 # fail 0
+  corrida 13: # pass 6 # fail 0
+  corrida 14: # pass 6 # fail 0
+  corrida 15: # pass 6 # fail 0
+
+Control: la prueba anterior (9f83c6b, espera fija de 30 ms), mismo servidor y misma carga, 8 corridas de 'en vuelo':
+  corrida 1: # fail 1 (ECONNRESET)
+  corrida 2: # fail 1 (ECONNRESET)
+  corrida 3: # fail 0 
+  corrida 4: # fail 0 
+  corrida 5: # fail 1 (ECONNRESET)
+  corrida 6: # fail 0 
+  corrida 7: # fail 1 (ECONNRESET)
+  corrida 8: # fail 1 (ECONNRESET)

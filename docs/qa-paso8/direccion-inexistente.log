@@ -1,0 +1,35 @@
+ok   crumble.planilla.sticr.app: no existe sin consultar la API, noindex, sin formulario
+ok   crumble-admin.planilla.sticr.app: no existe sin consultar la API
+ok   pasteleria-demo.planilla.sticr.app: no existe sin consultar la API
+ok   pasteleria-demo-admin.planilla.sticr.app: no existe sin consultar la API
+ok   www.planilla.sticr.app: no existe sin consultar la API
+ok   admin.planilla.sticr.app: no existe sin consultar la API
+ok   api.planilla.sticr.app: no existe sin consultar la API
+ok   app.planilla.sticr.app: no existe sin consultar la API
+ok   a.b.planilla.sticr.app: no existe, noindex, sin consultar la API ni entrar a admin
+ok   cliente.up.railway.app: no existe, noindex, sin consultar la API ni entrar a admin
+ok   planilla.sticr.app.ejemplo.com: no existe, noindex, sin consultar la API ni entrar a admin
+ok   xplanilla.sticr.app.ejemplo.com: no existe, noindex, sin consultar la API ni entrar a admin
+ok   -x.planilla.sticr.app: no existe, noindex, sin consultar la API ni entrar a admin
+ok   sticr.app.ejemplo.com: no existe, noindex, sin consultar la API ni entrar a admin
+ok   ejemplo.com: no existe, noindex, sin consultar la API ni entrar a admin
+ok   cliente.sticr.app: no existe, noindex, sin consultar la API ni entrar a admin
+ok   demo.sticr.app: no existe, noindex, sin consultar la API ni entrar a admin
+ok   noexiste.planilla.sticr.app (API: existe false): no existe, noindex, sin formulario; capturas
+ok   cliente.planilla.sticr.app mientras la API responde: "Cargando…", sin formulario visible
+ok   cliente.planilla.sticr.app (API: existe true): formulario de ingreso, sin noindex
+ok   cliente.planilla.sticr.app: el ingreso manda la empresa "cliente"
+ok   cliente.planilla.sticr.app con la comprobación fallida (red): sigue al ingreso de siempre
+ok   cliente.planilla.sticr.app con la comprobación fallida (429): sigue al ingreso de siempre
+ok   cliente.planilla.sticr.app con la comprobación fallida (500): sigue al ingreso de siempre
+ok   cliente.planilla.sticr.app con la comprobación fallida (raro): sigue al ingreso de siempre
+ok   planilla.sticr.app (raíz): lleva a la ficha con replace y noindex; el ingreso nunca se ve; sin llamadas a la API
+ok   demo.planilla.sticr.app: flujo de la demo, sin consultar /direccion ni noindex, nunca el formulario; capturas
+ok   demo (light, 1280px): axe color-contrast sin fallas en todas las pestañas
+ok   demo (light, 390px): axe color-contrast sin fallas en todas las pestañas
+ok   demo (dark, 1280px): axe color-contrast sin fallas en todas las pestañas
+ok   demo (dark, 390px): axe color-contrast sin fallas en todas las pestañas
+ok   demo.planilla.sticr.app con la API sin demo: aviso "La demo no está disponible", nunca el formulario
+ok   localhost: modo de desarrollo (empresa admin), sin consultar /direccion ni noindex
+ok   ingreso (light): subtítulo y etiquetas con contraste >= 4.5:1
+ok   ingreso (dark): subtítulo y etiquetas con contraste >= 4.5:1
