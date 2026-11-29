@@ -1,0 +1,44 @@
+ok   F1a cliente activo ve el ingreso: {"form":true,"noindex":false,"direccionPorCarga":1}
+ok   F1b cliente activo entra y ve la app: appWrap visible tras el ingreso
+ok   F1c recarga con sesión guardada entra directo a la app: llamadas en la recarga: ["GET /api/auth/direccion?valor=qaea204747","GET /api/empleados","GET /api/admin/empresa","GET /api/admin/usuarios"]
+ok   F1d cerrar sesión y volver a entrar: ok
+ok   F1e sin errores de JavaScript: []
+ok   F1f consultas de /direccion por carga de página: 10 consultas en 10 cargas (resto de llamadas por carga: ["GET /api/empleados","GET /api/admin/empresa","GET /api/admin/usuarios","GET /api/colillas","GET /api/reportes","GET /api/boletas"])
+ok   F2 empresa suspendida ve el ingreso y el aviso de suspensión: Esta cuenta está suspendida. Contacta a STI para reactivarla.
+ok   F3 planilla.sticr.app lleva a la ficha sin llamar a la API: {"url":"https://sticr.app/proyectos/control-de-planilla","llamadas":[],"errores":[]}
+ok   F4 la demo entra sola sin formulario ni /direccion: ["POST /api/auth/login","GET /api/empleados","GET /api/admin/empresa","GET /api/admin/usuarios"]
+ok   F5 con la API caída se ve el ingreso: {"attr":null,"noindex":false,"formEnDom":true,"form":true,"app":false,"noExiste":false,"titulo":"Planilla — Control de Nómina","href":"https://sticr.app","texto":"Ir a sticr.app","desborde":false,"error":""}
+ok   F6 libre204747.planilla.sticr.app → no existe: {"href":"https://sticr.app","noindex":true,"formEnDom":false,"consultas":1}
+ok   F6 crumble.planilla.sticr.app → no existe: {"href":"https://sticr.app","noindex":true,"formEnDom":false,"consultas":0}
+ok   F6 crumble-admin.planilla.sticr.app → no existe: {"href":"https://sticr.app","noindex":true,"formEnDom":false,"consultas":0}
+ok   F6 pasteleria-demo.planilla.sticr.app → no existe: {"href":"https://sticr.app","noindex":true,"formEnDom":false,"consultas":0}
+ok   F6 pasteleria-demo-admin.planilla.sticr.app → no existe: {"href":"https://sticr.app","noindex":true,"formEnDom":false,"consultas":0}
+ok   F6 www.planilla.sticr.app → no existe: {"href":"https://sticr.app","noindex":true,"formEnDom":false,"consultas":0}
+ok   F6 admin.planilla.sticr.app → no existe: {"href":"https://sticr.app","noindex":true,"formEnDom":false,"consultas":0}
+ok   F6 api.planilla.sticr.app → no existe: {"href":"https://sticr.app","noindex":true,"formEnDom":false,"consultas":0}
+ok   F6 app.planilla.sticr.app → no existe: {"href":"https://sticr.app","noindex":true,"formEnDom":false,"consultas":0}
+ok   F7 cliente heredado ab.planilla.sticr.app ve el ingreso y entra: {"form":true,"noExiste":false,"noindex":false,"entra":true}
+ok   F7 cliente heredado q8.planilla.sticr.app ve el ingreso y entra: {"form":true,"noExiste":false,"noindex":false,"entra":true}
+ok   F7 cliente heredado qaxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.planilla.sticr.app ve el ingreso y entra: {"form":true,"noExiste":false,"noindex":false,"entra":true}
+ok   F7 cliente heredado ayuda.planilla.sticr.app ve el ingreso y entra: {"form":true,"noExiste":false,"noindex":false,"entra":true}
+ok   F9 a.b.planilla.sticr.app → no existe sin consultar la API: {"llamadas":[],"noindex":true}
+ok   F9 qaea204747.up.railway.app → no existe sin consultar la API: {"llamadas":[],"noindex":true}
+ok   F9 planilla.sticr.app.ejemplo.com → no existe sin consultar la API: {"llamadas":[],"noindex":true}
+ok   F9 qaea204747.planilla.sticr.app.ejemplo.com → no existe sin consultar la API: {"llamadas":[],"noindex":true}
+ok   F10 qaea204747.sticr.app (forma vieja) → 'Esta dirección no existe' sin consultar la API: {"llamadas":[],"texto":["Esta dirección no existe"]}
+ok   F10 demo.sticr.app (forma vieja) → 'Esta dirección no existe' sin consultar la API: {"llamadas":[],"texto":["Esta dirección no existe"]}
+ok   F10 libre204747.sticr.app (forma vieja) → 'Esta dirección no existe' sin consultar la API: {"llamadas":[],"texto":["Esta dirección no existe"]}
+ok   F8 no-existe 1280px light: sin desborde ni fallas de axe: desborde=false axe=[]
+ok   F8 no-existe 390px light: sin desborde ni fallas de axe: desborde=false axe=[]
+ok   F8 teclado light: Tab llega a "Ir a sticr.app" con foco visible y Enter navega: {"tag":"A","texto":"Ir a sticr.app","outline":"solid 2px","alto":66}
+ok   F8 ingreso 1280px light: sin desborde ni fallas de axe: desborde=false axe=[]
+ok   F8 ingreso 390px light: sin desborde ni fallas de axe: desborde=false axe=[]
+ok   F8 teclado light: en el ingreso el primer campo alcanzable es el usuario: primer foco: loginUsuario
+ok   F8 no-existe 1280px dark: sin desborde ni fallas de axe: desborde=false axe=[]
+ok   F8 no-existe 390px dark: sin desborde ni fallas de axe: desborde=false axe=[]
+ok   F8 teclado dark: Tab llega a "Ir a sticr.app" con foco visible y Enter navega: {"tag":"A","texto":"Ir a sticr.app","outline":"solid 2px","alto":66}
+ok   F8 ingreso 1280px dark: sin desborde ni fallas de axe: desborde=false axe=[]
+ok   F8 ingreso 390px dark: sin desborde ni fallas de axe: desborde=false axe=[]
+ok   F8 teclado dark: en el ingreso el primer campo alcanzable es el usuario: primer foco: loginUsuario
+
+42 de 42 ok; consultas a /direccion en toda la corrida: 27

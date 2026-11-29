@@ -88,8 +88,8 @@ async function caso(nombre, fn) {
   try { await fn(); resultados.push(`ok   ${nombre}`); } catch (e) { resultados.push(`FALLA ${nombre}: ${e.message}`); }
 }
 
-// Hosts de clientes: comodín nuevo (*.planilla.sticr.app). Los casos de la forma vieja (*.sticr.app) están al final,
-// marcados como TRANSICIÓN.
+// Hosts de clientes: comodín *.planilla.sticr.app. La forma vieja (*.sticr.app) ya no existe: está en la lista de
+// hosts desconocidos (paso 8 de mover-comodin.md).
 await caso('crumble.planilla.sticr.app: no existe sin consultar la API, noindex, sin formulario', async () => {
   const { ctx, page, llamadas, errores } = await abrir('crumble.planilla.sticr.app');
   await page.waitForLoadState('load').catch(() => {});
@@ -119,9 +119,10 @@ for (const nombre of ['crumble-admin', 'pasteleria-demo', 'pasteleria-demo-admin
   });
 }
 
-// Hosts que no son de Planilla: nunca entran a la empresa 'admin' ni consultan la API.
+// Hosts que no son de Planilla: nunca entran a la empresa 'admin' ni consultan la API. Incluye la forma vieja
+// <nombre>.sticr.app, que se quitó en el paso 8 de mover-comodin.md.
 for (const host of ['a.b.planilla.sticr.app', 'cliente.up.railway.app', 'planilla.sticr.app.ejemplo.com', 'xplanilla.sticr.app.ejemplo.com',
-  '-x.planilla.sticr.app', 'sticr.app.ejemplo.com', 'ejemplo.com']) {
+  '-x.planilla.sticr.app', 'sticr.app.ejemplo.com', 'ejemplo.com', 'cliente.sticr.app', 'demo.sticr.app']) {
   await caso(`${host}: no existe, noindex, sin consultar la API ni entrar a admin`, async () => {
     const { ctx, page, llamadas, errores } = await abrir(host);
     await page.waitForLoadState('load').catch(() => {});
@@ -266,6 +267,34 @@ await caso('demo.planilla.sticr.app: flujo de la demo, sin consultar /direccion 
   }
 });
 
+// P1 de QA (qa-comodin-planilla.md): contraste de la app de la demo. axe (color-contrast) en cada pestaña, en tema
+// claro y oscuro, a 1280 y 390 px, con los datos simulados de la demo. AXE=/ruta/a/axe.min.js.
+for (const tema of ['light', 'dark']) {
+  for (const [ancho, alto] of [[1280, 800], [390, 844]]) {
+    await caso(`demo (${tema}, ${ancho}px): axe color-contrast sin fallas en todas las pestañas`, async () => {
+      assert.ok(process.env.AXE, 'falta la variable AXE con la ruta de axe.min.js');
+      const axe = fs.readFileSync(process.env.AXE, 'utf8');
+      const { ctx, page, errores } = await abrir('demo.planilla.sticr.app', { ancho, alto, tema, demo: true });
+      await page.waitForFunction(() => document.getElementById('appWrap').offsetParent !== null, null, { timeout: 15000 });
+      await page.waitForTimeout(500);
+      await page.addScriptTag({ content: axe });
+      const fallas = [];
+      const pestanas = await page.locator('button.tab-btn').evaluateAll((b) => b.map((x) => x.dataset.tab));
+      assert.ok(pestanas.length >= 6, JSON.stringify(pestanas));
+      for (const p of pestanas) {
+        await page.click(`button.tab-btn[data-tab="${p}"]`);
+        await page.waitForTimeout(250);
+        const r = await page.evaluate(() => window.axe.run(document, { runOnly: ['color-contrast'] }));
+        for (const v of r.violations) for (const n of v.nodes) fallas.push(`${p}: ${n.target.join(' ')} (${n.any.map((a) => a.message).join('; ')})`);
+      }
+      if (ancho === 1280) await page.screenshot({ path: `${CAPTURAS}/demo-contraste-${tema}-1280.png` });
+      else await page.screenshot({ path: `${CAPTURAS}/demo-contraste-${tema}-390.png` });
+      assert.deepEqual(fallas, []); assert.deepEqual(errores, []);
+      await ctx.close();
+    });
+  }
+}
+
 await caso('demo.planilla.sticr.app con la API sin demo: aviso "La demo no está disponible", nunca el formulario', async () => {
   const { ctx, page } = await abrir('demo.planilla.sticr.app');
   await page.waitForFunction(() => document.getElementById('demoNoDisponible').offsetParent !== null, null, { timeout: 15000 });
@@ -286,48 +315,6 @@ await caso('localhost: modo de desarrollo (empresa admin), sin consultar /direcc
   assert.equal(JSON.parse((await cuerpo).postData()).subdominio, 'admin');
   await ctx.close();
 });
-
-// ---- TRANSICIÓN: QUITAR EN EL PASO 8 de mover-comodin.md. Entonces cliente.sticr.app y demo.sticr.app pasan a
-// "Esta dirección no existe" sin consultar la API (agregar esos casos a la lista de hosts desconocidos). ----
-await caso('TRANSICIÓN cliente.sticr.app (API: existe true): formulario de ingreso con la empresa "cliente"', async () => {
-  const { ctx, page, llamadas } = await abrir('cliente.sticr.app', { api: 'existe' });
-  await esperarFin(page);
-  await page.waitForTimeout(300);
-  const e = await estado(page);
-  assert.equal(e.attr, null); assert.equal(e.formVisible, true); assert.equal(e.robots, false);
-  assert.deepEqual(llamadas, ['/api/auth/direccion?valor=cliente']);
-  await ctx.close();
-});
-await caso('TRANSICIÓN noexiste.sticr.app (API: existe false): no existe', async () => {
-  const { ctx, page } = await abrir('noexiste.sticr.app', { api: 'no' });
-  await esperarFin(page);
-  const e = await estado(page);
-  assert.equal(e.attr, 'no-existe'); assert.equal(e.hayForm, false);
-  await ctx.close();
-});
-await caso('TRANSICIÓN crumble.sticr.app: no existe sin consultar la API', async () => {
-  const { ctx, page, llamadas } = await abrir('crumble.sticr.app');
-  await page.waitForTimeout(400);
-  const e = await estado(page);
-  assert.equal(e.attr, 'no-existe'); assert.deepEqual(llamadas, []);
-  await ctx.close();
-});
-await caso('TRANSICIÓN demo.sticr.app: la demo entra sola', async () => {
-  const { ctx, page, llamadas } = await abrir('demo.sticr.app', { demo: true });
-  await page.waitForFunction(() => document.getElementById('appWrap').offsetParent !== null, null, { timeout: 15000 });
-  const e = await estado(page);
-  assert.equal(e.formVisible, false); assert.equal(e.robots, false);
-  assert.ok(!llamadas.some((l) => l.startsWith('/api/auth/direccion')), JSON.stringify(llamadas));
-  await ctx.close();
-});
-await caso('TRANSICIÓN planilla-api.sticr.app: ya no entra a admin; consulta y muestra no existe', async () => {
-  const { ctx, page } = await abrir('planilla-api.sticr.app', { api: 'no' });
-  await esperarFin(page);
-  const e = await estado(page);
-  assert.equal(e.attr, 'no-existe'); assert.equal(e.hayForm, false);
-  await ctx.close();
-});
-// ---- fin TRANSICIÓN ----
 
 // QA-03: subtítulo y etiquetas del ingreso con contraste de al menos 4.5:1 en los dos temas.
 const lum = (rgb) => {

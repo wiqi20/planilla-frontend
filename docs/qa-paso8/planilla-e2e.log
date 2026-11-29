@@ -1,0 +1,51 @@
+ok   Q1a cliente.planilla.sticr.app (existe) muestra el ingreso, sin noindex: {"attr":null,"noindex":false,"form":true,"app":false,"noExiste":false,"texto":"\n  \n    Esta dirección no existe\n    No hay ningún sistema en , o todavía no está disponible. Revisa que la dirección esté bien escrita.\n    Ir a sticr.app\n  \n","desborde":false,"error":"","contratar":false}
+ok   Q1b entra a la app: 
+ok   Q1c el backend responde Access-Control-Allow-Origin con el origen nuevo: ["https://qaca86bb25.planilla.sticr.app"]
+ok   Q1d cerrar sesión y volver a entrar: 
+ok   Q1e sin errores de JavaScript: []
+ok   Q2a en A.planilla.sticr.app el usuario de B no entra: Empresa, usuario o contraseña incorrectos
+ok   Q2b el token de A solo ve la empresa A: {"status":200,"subdominio":"qaca86bb25"}
+ok   Q2c sin sesión la API responde 401: 401
+ok   Q3 demo.planilla.sticr.app 1280px: entra sola, nunca el ingreso, aviso de contratar, se recorren las pestañas: {"app":true,"formVisto":false,"contratar":true,"tabs":["empleados","colilla","boletas","reporte","historial","admin"],"recorrido":true,"llamadas":["POST /api/auth/login","GET /api/empleados","GET /api/admin/empresa","GET /api/admin/usuarios"]}
+ok   Q3 demo 1280px sin desborde horizontal: 
+ok   Q3 demo.planilla.sticr.app 390px: entra sola, nunca el ingreso, aviso de contratar, se recorren las pestañas: {"app":true,"formVisto":false,"contratar":true,"tabs":["empleados","colilla","boletas","reporte","historial","admin"],"recorrido":true,"llamadas":["POST /api/auth/login","GET /api/empleados","GET /api/admin/empresa","GET /api/admin/usuarios"]}
+ok   Q3 demo 390px sin desborde horizontal: 
+ok   Q4 planilla.sticr.app/ → ficha sin ingreso ni llamadas: {"url":"https://sticr.app/proyectos/control-de-planilla","formVisto":false,"llamadas":[],"historial":2}
+ok   Q4 planilla.sticr.app/?x=1 → ficha sin ingreso ni llamadas: {"url":"https://sticr.app/proyectos/control-de-planilla","formVisto":false,"llamadas":[],"historial":2}
+ok   Q5 crumble.planilla.sticr.app → no existe sin consultar: {"llamadas":[]}
+ok   Q5 crumble.sticr.app → no existe sin consultar: {"llamadas":[]}
+ok   Q5 crumble-admin.planilla.sticr.app → no existe sin consultar: {"llamadas":[]}
+ok   Q5 crumble-admin.sticr.app → no existe sin consultar: {"llamadas":[]}
+ok   Q5 pasteleria-demo.planilla.sticr.app → no existe sin consultar: {"llamadas":[]}
+ok   Q5 pasteleria-demo.sticr.app → no existe sin consultar: {"llamadas":[]}
+ok   Q5 pasteleria-demo-admin.planilla.sticr.app → no existe sin consultar: {"llamadas":[]}
+ok   Q5 pasteleria-demo-admin.sticr.app → no existe sin consultar: {"llamadas":[]}
+ok   Q5 www.planilla.sticr.app → no existe sin consultar: {"llamadas":[]}
+ok   Q5 www.sticr.app → no existe sin consultar: {"llamadas":[]}
+ok   Q5 admin.planilla.sticr.app → no existe sin consultar: {"llamadas":[]}
+ok   Q5 admin.sticr.app → no existe sin consultar: {"llamadas":[]}
+ok   Q5 api.planilla.sticr.app → no existe sin consultar: {"llamadas":[]}
+ok   Q5 api.sticr.app → no existe sin consultar: {"llamadas":[]}
+ok   Q5 app.planilla.sticr.app → no existe sin consultar: {"llamadas":[]}
+ok   Q5 app.sticr.app → no existe sin consultar: {"llamadas":[]}
+ok   Q6 a.b.planilla.sticr.app → no existe, noindex, sin ingreso ni admin: {"llamadas":[],"attr":"no-existe"}
+ok   Q6 qaca86bb25.up.railway.app → no existe, noindex, sin ingreso ni admin: {"llamadas":[],"attr":"no-existe"}
+ok   Q6 planilla.sticr.app.ejemplo.com → no existe, noindex, sin ingreso ni admin: {"llamadas":[],"attr":"no-existe"}
+ok   Q6 qaca86bb25.planilla.sticr.app.ejemplo.com → no existe, noindex, sin ingreso ni admin: {"llamadas":[],"attr":"no-existe"}
+ok   Q6 xn--ejemplo.ejemplo.com → no existe, noindex, sin ingreso ni admin: {"llamadas":[],"attr":"no-existe"}
+ok   Q6 planilla-api.planilla.sticr.app → no existe, noindex, sin ingreso ni admin: {"llamadas":["GET /api/auth/direccion?valor=planilla-api"],"attr":"no-existe"}
+ok   Q6 libre86bb25.planilla.sticr.app → no existe, noindex, sin ingreso ni admin: {"llamadas":["GET /api/auth/direccion?valor=libre86bb25"],"attr":"no-existe"}
+ok   Q6 sticr.app → no existe, noindex, sin ingreso ni admin: {"llamadas":[],"attr":"no-existe"}
+ok   Q6 demo.planilla.sticr.app. → no existe, noindex, sin ingreso ni admin: {"llamadas":[],"attr":"no-existe"}
+ok   Q6 qaca86bb25.planilla.sticr.app. → no existe, noindex, sin ingreso ni admin: {"llamadas":[],"attr":"no-existe"}
+ok   Q6 ejemplo.com → no existe, noindex, sin ingreso ni admin: {"llamadas":[],"attr":"no-existe"}
+ok   Q7 qacb86bb25.sticr.app (forma vieja) → no existe sin consultar la API: {"llamadas":[],"attr":"no-existe"}
+ok   Q7 demo.sticr.app (forma vieja) → no existe sin consultar la API: {"llamadas":[],"attr":"no-existe"}
+ok   Q8 no existe 1280px light: sin desborde, axe limpio, Tab llega al enlace: {"axe":[],"foco":{"tag":"A","texto":"Ir a sticr.app","outline":"solid"}}
+ok   Q8 no existe 1280px dark: sin desborde, axe limpio, Tab llega al enlace: {"axe":[],"foco":{"tag":"A","texto":"Ir a sticr.app","outline":"solid"}}
+ok   Q8 no existe 390px light: sin desborde, axe limpio, Tab llega al enlace: {"axe":[],"foco":{"tag":"A","texto":"Ir a sticr.app","outline":"solid"}}
+ok   Q8 no existe 390px dark: sin desborde, axe limpio, Tab llega al enlace: {"axe":[],"foco":{"tag":"A","texto":"Ir a sticr.app","outline":"solid"}}
+ok   Q10 etiqueta de 63 caracteres en 390 px → no existe sin desborde: {"desborde":false,"llamadas":["GET /api/auth/direccion?valor=l86bb25xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"]}
+ok   Q9 axe en la demo (1280 px): []
+
+49 de 49 ok

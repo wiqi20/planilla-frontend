@@ -1,0 +1,266 @@
+[
+  {
+    "id": "P1a empresa existente → formulario de ingreso, sin noindex",
+    "ok": true,
+    "detalle": "{\"url\":\"https://qa8c7a3583.planilla.sticr.app/\",\"attr\":null,\"noindex\":false,\"form\":true,\"app\":false,\"noExiste\":false,\"texto\":\"\",\"desborde\":false,\"banner\":\"\",\"llamadas\":[\"GET /api/auth/direccion?valor=qa8c7a3583\"]}"
+  },
+  {
+    "id": "P1b entra con usuario y clave; CORS devuelve su origen",
+    "ok": true,
+    "detalle": "{\"acao\":[\"https://qa8c7a3583.planilla.sticr.app\"]}"
+  },
+  {
+    "id": "P1c cerrar sesión vuelve al ingreso",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "id": "P1d sin errores de JavaScript",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "id": "P2 demo.planilla.sticr.app → demo",
+    "ok": true,
+    "detalle": "{\"banner\":\"Estás en la demo de Control de Planilla. Los datos son de ejemplo y se restablecen cada pocas horas. Contratar este sistema\",\"llamadas\":[\"POST /api/auth/login\",\"GET /api/empleados\",\"GET /api/admin/empresa\",\"GET /api/admin/usuarios\"]}"
+  },
+  {
+    "id": "P3 planilla.sticr.app → ficha, sin llamadas a la API",
+    "ok": true,
+    "detalle": "{\"url\":\"https://sticr.app/proyectos/control-de-planilla\",\"llamadas\":[]}"
+  },
+  {
+    "id": "P4 cliente.sticr.app (1280, light) → no existe sin API",
+    "ok": true,
+    "detalle": "{\"texto\":\"Esta dirección no existe\",\"noindex\":true,\"llamadas\":[]}"
+  },
+  {
+    "id": "P4 cliente.sticr.app (390, dark) → no existe sin API",
+    "ok": true,
+    "detalle": "{\"texto\":\"Esta dirección no existe\",\"noindex\":true,\"llamadas\":[]}"
+  },
+  {
+    "id": "P4 demo.sticr.app (1280, light) → no existe sin API",
+    "ok": true,
+    "detalle": "{\"texto\":\"Esta dirección no existe\",\"noindex\":true,\"llamadas\":[]}"
+  },
+  {
+    "id": "P4 axe en \"no existe\" (demo.sticr.app)",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "id": "P4 demo.sticr.app (390, dark) → no existe sin API",
+    "ok": true,
+    "detalle": "{\"texto\":\"Esta dirección no existe\",\"noindex\":true,\"llamadas\":[]}"
+  },
+  {
+    "id": "P4 crumble.sticr.app (1280, light) → no existe sin API",
+    "ok": true,
+    "detalle": "{\"texto\":\"Esta dirección no existe\",\"noindex\":true,\"llamadas\":[]}"
+  },
+  {
+    "id": "P4 crumble.sticr.app (390, dark) → no existe sin API",
+    "ok": true,
+    "detalle": "{\"texto\":\"Esta dirección no existe\",\"noindex\":true,\"llamadas\":[]}"
+  },
+  {
+    "id": "P4 qa8c7a3583.sticr.app (1280, light) → no existe sin API",
+    "ok": true,
+    "detalle": "{\"texto\":\"Esta dirección no existe\",\"noindex\":true,\"llamadas\":[]}"
+  },
+  {
+    "id": "P4 qa8c7a3583.sticr.app (390, dark) → no existe sin API",
+    "ok": true,
+    "detalle": "{\"texto\":\"Esta dirección no existe\",\"noindex\":true,\"llamadas\":[]}"
+  },
+  {
+    "id": "P4 planilla-api.sticr.app (1280, light) → no existe sin API",
+    "ok": true,
+    "detalle": "{\"texto\":\"Esta dirección no existe\",\"noindex\":true,\"llamadas\":[]}"
+  },
+  {
+    "id": "P4 planilla-api.sticr.app (390, dark) → no existe sin API",
+    "ok": true,
+    "detalle": "{\"texto\":\"Esta dirección no existe\",\"noindex\":true,\"llamadas\":[]}"
+  },
+  {
+    "id": "P4 pasteleria-demo.sticr.app (1280, light) → no existe sin API",
+    "ok": true,
+    "detalle": "{\"texto\":\"Esta dirección no existe\",\"noindex\":true,\"llamadas\":[]}"
+  },
+  {
+    "id": "P4 pasteleria-demo.sticr.app (390, dark) → no existe sin API",
+    "ok": true,
+    "detalle": "{\"texto\":\"Esta dirección no existe\",\"noindex\":true,\"llamadas\":[]}"
+  },
+  {
+    "id": "P4 www.sticr.app (1280, light) → no existe sin API",
+    "ok": true,
+    "detalle": "{\"texto\":\"Esta dirección no existe\",\"noindex\":true,\"llamadas\":[]}"
+  },
+  {
+    "id": "P4 www.sticr.app (390, dark) → no existe sin API",
+    "ok": true,
+    "detalle": "{\"texto\":\"Esta dirección no existe\",\"noindex\":true,\"llamadas\":[]}"
+  },
+  {
+    "id": "P4 sticr.app (1280, light) → no existe sin API",
+    "ok": true,
+    "detalle": "{\"texto\":\"Esta dirección no existe\",\"noindex\":true,\"llamadas\":[]}"
+  },
+  {
+    "id": "P4 sticr.app (390, dark) → no existe sin API",
+    "ok": true,
+    "detalle": "{\"texto\":\"Esta dirección no existe\",\"noindex\":true,\"llamadas\":[]}"
+  },
+  {
+    "id": "P5 CORS real: *.sticr.app de un nivel sin permiso; *.planilla.sticr.app, la raíz y sticr.app con su origen",
+    "ok": true,
+    "detalle": "{\"https://demo.sticr.app\":null,\"https://cliente.sticr.app\":null,\"https://crumble.sticr.app\":null,\"https://qa8c7a3583.sticr.app\":null,\"https://a.b.planilla.sticr.app\":null,\"https://demo.planilla.sticr.app\":\"https://demo.planilla.sticr.app\",\"https://qa8c7a3583.planilla.sticr.app\":\"https://qa8c7a3583.planilla.sticr.app\",\"https://planilla.sticr.app\":\"https://planilla.sticr.app\",\"https://sticr.app\":\"https://sticr.app\"}"
+  },
+  {
+    "id": "P6a pestaña activa distinguible sin depender del color (light, 1280)",
+    "ok": true,
+    "detalle": "{\"activa\":{\"texto\":\"Colaboradores\",\"activa\":true,\"color\":\"rgb(60, 66, 46)\",\"peso\":\"700\",\"borde\":\"2px solid rgb(60, 66, 46)\",\"contraste\":9.65},\"inactiva\":{\"texto\":\"Colilla de pago\",\"activa\":false,\"color\":\"rgb(60, 66, 46)\",\"peso\":\"500\",\"borde\":\"2px solid rgba(0, 0, 0, 0)\",\"contraste\":9.65}}"
+  },
+  {
+    "id": "P6b contraste de las pestañas >= 4.5:1 (light, 1280)",
+    "ok": true,
+    "detalle": "Colaboradores:9.65, Colilla de pago:9.65, Boleta de vacaciones:9.65, Reporte general:9.65, Historial:9.65, Admin:9.65"
+  },
+  {
+    "id": "P6c axe WCAG (2.0/2.1 A y AA, 2.2 AA) sin violaciones en las 6 pestañas (light, 1280)",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "id": "P6g axe best-practice, no WCAG (light, 1280)",
+    "ok": true,
+    "info": true,
+    "detalle": "landmark-one-main(moderate) ; region(moderate)"
+  },
+  {
+    "id": "P6d sin desborde horizontal de la página (light, 1280)",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "id": "P6e teclado: Tab llega a la siguiente pestaña, foco visible y Enter la activa (light, 1280)",
+    "ok": true,
+    "detalle": "{\"foco\":{\"tab\":\"colilla\",\"outline\":\"solid 2px\",\"sombra\":\"none\"},\"activaTeclado\":\"colilla\"}"
+  },
+  {
+    "id": "P6f sin errores de JavaScript (light, 1280)",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "id": "P6a pestaña activa distinguible sin depender del color (light, 390)",
+    "ok": true,
+    "detalle": "{\"activa\":{\"texto\":\"Colaboradores\",\"activa\":true,\"color\":\"rgb(60, 66, 46)\",\"peso\":\"700\",\"borde\":\"2px solid rgb(60, 66, 46)\",\"contraste\":9.65},\"inactiva\":{\"texto\":\"Colilla de pago\",\"activa\":false,\"color\":\"rgb(60, 66, 46)\",\"peso\":\"500\",\"borde\":\"2px solid rgba(0, 0, 0, 0)\",\"contraste\":9.65}}"
+  },
+  {
+    "id": "P6b contraste de las pestañas >= 4.5:1 (light, 390)",
+    "ok": true,
+    "detalle": "Colaboradores:9.65, Colilla de pago:9.65, Boleta de vacaciones:9.65, Reporte general:9.65, Historial:9.65, Admin:9.65"
+  },
+  {
+    "id": "P6c axe WCAG (2.0/2.1 A y AA, 2.2 AA) sin violaciones en las 6 pestañas (light, 390)",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "id": "P6g axe best-practice, no WCAG (light, 390)",
+    "ok": true,
+    "info": true,
+    "detalle": "landmark-one-main(moderate) ; region(moderate)"
+  },
+  {
+    "id": "P6d sin desborde horizontal de la página (light, 390)",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "id": "P6e teclado: Tab llega a la siguiente pestaña, foco visible y Enter la activa (light, 390)",
+    "ok": true,
+    "detalle": "{\"foco\":{\"tab\":\"colilla\",\"outline\":\"solid 2px\",\"sombra\":\"none\"},\"activaTeclado\":\"colilla\"}"
+  },
+  {
+    "id": "P6f sin errores de JavaScript (light, 390)",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "id": "P6a pestaña activa distinguible sin depender del color (dark, 1280)",
+    "ok": true,
+    "detalle": "{\"activa\":{\"texto\":\"Colaboradores\",\"activa\":true,\"color\":\"rgb(239, 233, 218)\",\"peso\":\"700\",\"borde\":\"2px solid rgb(239, 233, 218)\",\"contraste\":14.06},\"inactiva\":{\"texto\":\"Colilla de pago\",\"activa\":false,\"color\":\"rgb(168, 162, 142)\",\"peso\":\"500\",\"borde\":\"2px solid rgba(0, 0, 0, 0)\",\"contraste\":6.67}}"
+  },
+  {
+    "id": "P6b contraste de las pestañas >= 4.5:1 (dark, 1280)",
+    "ok": true,
+    "detalle": "Colaboradores:14.06, Colilla de pago:6.67, Boleta de vacaciones:6.67, Reporte general:6.67, Historial:6.67, Admin:6.67"
+  },
+  {
+    "id": "P6c axe WCAG (2.0/2.1 A y AA, 2.2 AA) sin violaciones en las 6 pestañas (dark, 1280)",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "id": "P6g axe best-practice, no WCAG (dark, 1280)",
+    "ok": true,
+    "info": true,
+    "detalle": "landmark-one-main(moderate) ; region(moderate)"
+  },
+  {
+    "id": "P6d sin desborde horizontal de la página (dark, 1280)",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "id": "P6e teclado: Tab llega a la siguiente pestaña, foco visible y Enter la activa (dark, 1280)",
+    "ok": true,
+    "detalle": "{\"foco\":{\"tab\":\"colilla\",\"outline\":\"solid 2px\",\"sombra\":\"none\"},\"activaTeclado\":\"colilla\"}"
+  },
+  {
+    "id": "P6f sin errores de JavaScript (dark, 1280)",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "id": "P6a pestaña activa distinguible sin depender del color (dark, 390)",
+    "ok": true,
+    "detalle": "{\"activa\":{\"texto\":\"Colaboradores\",\"activa\":true,\"color\":\"rgb(239, 233, 218)\",\"peso\":\"700\",\"borde\":\"2px solid rgb(239, 233, 218)\",\"contraste\":14.06},\"inactiva\":{\"texto\":\"Colilla de pago\",\"activa\":false,\"color\":\"rgb(168, 162, 142)\",\"peso\":\"500\",\"borde\":\"2px solid rgba(0, 0, 0, 0)\",\"contraste\":6.67}}"
+  },
+  {
+    "id": "P6b contraste de las pestañas >= 4.5:1 (dark, 390)",
+    "ok": true,
+    "detalle": "Colaboradores:14.06, Colilla de pago:6.67, Boleta de vacaciones:6.67, Reporte general:6.67, Historial:6.67, Admin:6.67"
+  },
+  {
+    "id": "P6c axe WCAG (2.0/2.1 A y AA, 2.2 AA) sin violaciones en las 6 pestañas (dark, 390)",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "id": "P6g axe best-practice, no WCAG (dark, 390)",
+    "ok": true,
+    "info": true,
+    "detalle": "landmark-one-main(moderate) ; region(moderate)"
+  },
+  {
+    "id": "P6d sin desborde horizontal de la página (dark, 390)",
+    "ok": true,
+    "detalle": ""
+  },
+  {
+    "id": "P6e teclado: Tab llega a la siguiente pestaña, foco visible y Enter la activa (dark, 390)",
+    "ok": true,
+    "detalle": "{\"foco\":{\"tab\":\"colilla\",\"outline\":\"solid 2px\",\"sombra\":\"none\"},\"activaTeclado\":\"colilla\"}"
+  },
+  {
+    "id": "P6f sin errores de JavaScript (dark, 390)",
+    "ok": true,
+    "detalle": ""
+  }
+]
